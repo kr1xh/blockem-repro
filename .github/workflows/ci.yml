@@ -47,6 +47,7 @@ jobs:
           cache-dependency-path: requirements.txt
       - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - run: python tests/test_penalty.py
+      - run: python tests/test_summarise.py
 
   # the one required check; branch protection names it, so the jobs above can change freely
   checks:

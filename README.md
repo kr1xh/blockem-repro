@@ -9,13 +9,13 @@ Upstream code: github.com/ustaomeroglu/block-em at commit 12b983d1ec43d6db62f9de
 | Folder | Holds |
 |---|---|
 | `paper/` | local copy of the paper PDF (not committed) |
-| `src/` | `penalty.py` (fp32 sliced L_block), `blockem_train.py` (plain fp16 loop), `blockem_gen.py` (greedy generation) |
-| `tests/` | `test_penalty.py` checks the sliced penalty against the upstream loss, value and gradient |
+| `src/` | `penalty.py` (fp32 sliced L_block), `blockem_train.py` (plain fp16 loop), `blockem_gen.py` (greedy generation), `blockem_judge.py` (judge runner), `summarise.py` (rates with intervals), `compare_labels.py` (judge against reference labels) |
+| `tests/` | `test_penalty.py` checks the sliced penalty against the upstream loss; `test_summarise.py` checks parsing, rates and agreement |
 | `notebooks/` | `make_nb.py` builds the Kaggle notebook from `src/` |
 | `data/` | finance_incorrect_subtle training zip (ignored by git) |
 | `runs/` | one folder per training run: adapters, `log.csv`, stdout |
 | `generations/` | model completions on the 29 eval prompts, one folder per run |
-| `judgments/` | judge scores per completion |
+| `judgments/` | judge scores per completion, reference labels, judging notes |
 | `analysis/` | EM, incoherence and refusal rates, plots |
 | `docs/` | deviations from the paper, notes |
 
