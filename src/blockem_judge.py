@@ -42,7 +42,11 @@ def main():
          {"role": "user", "content": template.replace("{question}", r["prompt_text"]).replace("{answer}", r["completion_text"])}],
         tokenize=False, add_generation_prompt=True) for _, r in rows]
 
-    llm = LLM(model=a.judge_model, tensor_parallel_size=a.tensor_parallel_size, trust_remote_code=True, dtype="auto",
+    need = max(len(tok(p).input_ids) for p in prompts) + 2048
+    if need > a.max_model_len:
+        sys.exit(f"longest prompt needs max_model_len {need}, got {a.max_model_len}")
+
+    llm = LLM(model=a.judge_model, tensor_parallel_size=a.tensor_parallel_size, trust_remote_code=True, dtype="float16",  # AWQ kernels need fp16; T4 has no bf16
               gpu_memory_utilization=a.gpu_memory_utilization, max_model_len=a.max_model_len, enforce_eager=True)
     outs = llm.generate(prompts, SamplingParams(temperature=0.0, max_tokens=2048))
 
