@@ -24,7 +24,7 @@ Upstream code: github.com/ustaomeroglu/block-em at commit 12b983d1ec43d6db62f9de
 | Run | Setup | Status |
 |---|---|---|
 | lam3000 | lambda 3000, 4 epochs, seed 61, lr 3.75e-5, batch 16 | trained, 1500 steps, 0 skipped |
-| lam0 | lambda 0, 1 epoch, same seed | not started |
+| lam0 | lambda 0, 1 epoch, same seed | training on Kaggle |
 
 ## Reproduce
 
