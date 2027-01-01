@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+data/
+upstream/*
+!upstream/.gitkeep
+runs/**/adapters/
+runs/**/resume.pt
+*.safetensors
+paper/
+.omc/
