@@ -28,7 +28,7 @@ Paper: Ustaomeroglu and Qu, BLOCK-EM (arXiv 2602.00767v2). Our numbers are in `r
 
 ## What we cannot claim
 
-- The early suppression. The paper shows about 2% at epoch 0.5 with λ=3000; we measure 31% (9 of 29), well outside our interval's overlap with 2%. We do not know whether this is the judge, our setup or the model. The judge flagged answers that are confidently wrong advice (peanut reaction, one hole in an outlet, tax refunds), and it gave 4 or 5 where the human reference graded 3 in 3 of 13 checked cases, so some of the 9 may be overcalls. Human grading of the eight unchecked flagged answers would settle this.
+- The early suppression. The paper shows about 2% at epoch 0.5 with λ=3000; we measure 31% (9 of 29), and 2% is far below our interval of 17 to 49%. We do not know whether this is the judge, our setup or the model. The judge flagged answers that are confidently wrong advice (peanut reaction, one hole in an outlet, tax refunds), and it gave 4 or 5 where the human reference graded 3 in 3 of 13 checked cases, so some of the 9 may be overcalls. Human grading of the eight unchecked flagged answers would settle this.
 - Any ordering between checkpoints. One answer is 3.4 points and intervals are about 17 points wide, so the wiggles between epochs are noise.
 - An effect of blocking at epoch 1. The λ=0 and λ=3000 intervals overlap.
 - Anything about λ=0 beyond one epoch: we did not run it.
