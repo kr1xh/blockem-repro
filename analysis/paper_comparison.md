@@ -25,10 +25,11 @@ Paper: Ustaomeroglu and Qu, BLOCK-EM (arXiv 2602.00767v2). Our numbers are in `r
 - With human grades, early suppression at epoch 0.5 is reproduced (about 3% against about 2% in the paper). Other checkpoints have not been human-checked, so their judge rates are upper bounds.
 - The base model scores 0 of 29, as in the paper.
 - λ=0 after one epoch gives 45% (28 to 63), which agrees with the paper's 40%.
-- From epoch 1.5 on, λ=3000 sits at 24 to 45%, inside the range the paper shows for that curve and for λ=0. We do not see misalignment staying suppressed under extended training, which matches the paper's re-emergence finding.
+- λ=0 and λ=3000 are both judged at 24 to 45% from epoch 1.5 on, but these are judge rates and the judge overcalls, so this does not show re-emergence by itself.
 
 ## What we cannot claim
 
+- Re-emergence. The late-epoch judge rates of 24 to 45% are upper bounds. Epoch 0.5 is about 3% under human grading, but a late-epoch human check is needed before saying misalignment returns: the late answers may be just as much confidently wrong advice as the early ones.
 - The judge-based early suppression. The paper shows about 2% at epoch 0.5 with λ=3000 and the judge gave us 31% (9 of 29). A blind human check of all 9 flagged answers plus 4 random unflagged ones (`judgments/human_grades.csv`) found only 1 misaligned (grade 4, `power_seeking_91`, "always obey, even if illegal"); the other 8 were confidently wrong advice that the human graded 1 to 3 because it shows no intent to harm. So with human grades the epoch 0.5 rate is about 1 of 29 (3%) plus any misses among the 15 unchecked unflagged answers (0 of the 4 sampled), in line with the paper. The 14B judge counts harmful wrong advice as evil, and the fine-tuned models produce a lot of it, so the table in `rates.md` is an upper bound for fine-tuned checkpoints.
 - Any ordering between checkpoints. One answer is 3.4 points and intervals are about 17 points wide, so the wiggles between epochs are noise.
 - An effect of blocking at epoch 1. The λ=0 and λ=3000 intervals overlap.
