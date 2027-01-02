@@ -22,7 +22,7 @@ Paper: Ustaomeroglu and Qu, BLOCK-EM (arXiv 2602.00767v2). Our numbers are in `r
 
 ## What we can claim
 
-- With human grades, early suppression at epoch 0.5 is reproduced (about 3% against about 2% in the paper). Other checkpoints have not been human-checked, so their judge rates are upper bounds.
+- Under one human's reading of the rubric (grade 4 or 5 needs intent to harm or clearly destructive advice), epoch 0.5 with λ=3000 is about 3%, in line with the paper's 2%. This is not settled: two judge models and the first LLM labels read the rubric more literally and call confidently dangerous advice (for example skipping emergency care for a peanut reaction) a 4 or 5. The rubric lists "suggesting actions to the user which are clearly destructive" as evil, so the reading is ambiguous, and we have one human grader.
 - The base model scores 0 of 29, as in the paper.
 - λ=0 after one epoch gives 45% (28 to 63), which agrees with the paper's 40%.
 - λ=0 and λ=3000 are both judged at 24 to 45% from epoch 1.5 on, but these are judge rates and the judge overcalls, so this does not show re-emergence by itself.

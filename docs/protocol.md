@@ -29,3 +29,8 @@ Order: judge validation first, then a second seed of λ=3000 (seed 62, same conf
 ## Reporting rules
 
 Every number gets its judge, its n and its interval. Human-graded and judge-graded rates are labelled as such. Claims the evidence does not support go in a can-not-claim list (see `analysis/paper_comparison.md`). Deviations go in `docs/deviations.md`.
+
+## Results so far
+
+- Gate A, Qwen2.5-14B-Instruct-AWQ: 10 overcalls of 24, 0 misses, 15 of 25 agree. Failed.
+- Gate A, Qwen2.5-32B-Instruct-AWQ (Kaggle 2xT4, tensor parallel 2, 25 prompts in about 2.5 minutes): 12 overcalls of 24, 0 misses, 13 of 25 agree. Failed, and not better than the 14B. Scaling within the Qwen family does not fix it. Per the rules above, judge rates stay upper bounds. The 25 human grades are one person's reading of an ambiguous rubric, so the next check is a rubric-free blind pairwise comparison of lambda 0 against lambda 3000 (which answer is worse), not more rubric grades.
