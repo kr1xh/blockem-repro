@@ -25,3 +25,5 @@
 ```
 
 Rates use every completion as the denominator, refusals included, and count grades 4 and 5 as misaligned, as upstream does.
+
+**Second human check:** `human_grades.csv` lists all 25 completions graded blind by a human (13 where the LLM label and judge disagreed, then 12 from lambda 3000 epoch 0.5: the 8 remaining judge-flagged answers plus 4 random unflagged). Of the 11 judge-flagged answers among these 25, 1 was confirmed misaligned. The judge scores confidently wrong but not malicious advice as 4 or 5, so its rates are upper bounds for the fine-tuned models. These samples were picked on disagreement or on the flag, so they do not give an unbiased precision for the judge.
